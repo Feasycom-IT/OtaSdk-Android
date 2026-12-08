@@ -2,7 +2,7 @@
 
 Core Bluetooth SDK. It wraps BLE / SPP scanning, connection management and characteristic read/write, adds Xmodem-based firmware upgrade over both BLE and SPP, and provides firmware parsing, CRC calculation and encryption helpers.
 
-- Version: **0.0.0.7**
+- Version: **0.0.0.8**
 - Required AARs: `fsc-debug-utils-1.0.0.aar` (this AAR logs through FeasyLog, so it must be added together)
 - minSdk: 28 (Android 9.0)
 - Toolchain: JDK 11, Android Gradle Plugin 8.x
@@ -27,13 +27,13 @@ Core Bluetooth SDK. It wraps BLE / SPP scanning, connection management and chara
 
 ### 2.1 Add the AAR
 
-1. Copy `aar/fsc-core-0.0.0.7.aar` and `aar/fsc-debug-utils-1.0.0.aar` into your app module's `libs/` directory
+1. Copy `aar/fsc-core-0.0.0.8.aar` and `aar/fsc-debug-utils-1.0.0.aar` into your app module's `libs/` directory
 2. Add the dependency:
 
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.0.aar')
-    implementation files('libs/fsc-core-0.0.0.7.aar')
+    implementation files('libs/fsc-core-0.0.0.8.aar')
 }
 ```
 
@@ -99,15 +99,17 @@ ota.startOta(bluetoothDevice, new XmodemOtacallback() {
 
 > Cancel with `ota.cancel();`
 
-**Choosing whether the device reboots into DFU**: `startOta` has a three-argument overload
+**Choosing whether to factory-reset after the upgrade**: `startOta` has a three-argument overload
 
 ```java
-// resetAfterUpgrade = true  (default): send EnterDFU1
-// resetAfterUpgrade = false         : send EnterDFU0
+// resetAfterUpgrade = false (default): send EnterDFU0, keep the existing configuration
+// resetAfterUpgrade = true          : send EnterDFU1, factory-reset after the upgrade
 ota.startOta(bluetoothDevice, callback, false);
 ```
 
-The two-argument form `startOta(bluetoothDevice, callback)` is equivalent to `resetAfterUpgrade = true` and keeps the legacy behaviour.
+The two-argument form `startOta(bluetoothDevice, callback)` is equivalent to `resetAfterUpgrade = false` and keeps the existing configuration.
+
+> Note: both `EnterDFU0` and `EnterDFU1` enter DFU upgrade mode. The digit only controls whether the module factory-resets its configuration after the upgrade; it does **not** mean "reboot or not".
 
 ### 3.2 SPP firmware upgrade
 

@@ -2,7 +2,7 @@
 
 基础蓝牙能力 SDK。封装 BLE / SPP 的扫描、连接、特征值读写，并提供基于 Xmodem 协议的固件升级能力（BLE 通道与 SPP 通道），以及固件解析、CRC 校验、加密校验等工具类。
 
-- 版本 / Version：**0.0.0.7**
+- 版本 / Version：**0.0.0.8**
 - 依赖 AAR / Required AARs：`fsc-debug-utils-1.0.0.aar`（本 AAR 使用 FeasyLog 记录日志，需一并引入）
 - 最低系统 / minSdk：API 28（Android 9.0）
 - 编译环境 / Build：JDK 11、Android Gradle Plugin 8.x
@@ -27,13 +27,13 @@
 
 ### 2.1 引入 AAR
 
-1. 将 `aar/fsc-core-0.0.0.7.aar` 和 `aar/fsc-debug-utils-1.0.0.aar` 一起复制到 App 模块的 `libs/` 目录
+1. 将 `aar/fsc-core-0.0.0.8.aar` 和 `aar/fsc-debug-utils-1.0.0.aar` 一起复制到 App 模块的 `libs/` 目录
 2. 在 `app/build.gradle` 中添加：
 
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.0.aar')
-    implementation files('libs/fsc-core-0.0.0.7.aar')
+    implementation files('libs/fsc-core-0.0.0.8.aar')
 }
 ```
 
@@ -99,15 +99,17 @@ ota.startOta(bluetoothDevice, new XmodemOtacallback() {
 
 > 取消升级：`ota.cancel();`
 
-**控制升级后是否重启进入 DFU**：`startOta` 提供三参数重载
+**控制升级完成后是否恢复出厂设置**：`startOta` 提供三参数重载
 
 ```java
-// resetAfterUpgrade = true （默认）：发送 EnterDFU1
-// resetAfterUpgrade = false       ：发送 EnterDFU0
+// resetAfterUpgrade = false（默认）：发送 EnterDFU0，升级后保留原有配置
+// resetAfterUpgrade = true        ：发送 EnterDFU1，升级后恢复出厂设置
 ota.startOta(bluetoothDevice, callback, false);
 ```
 
-两参数写法 `startOta(bluetoothDevice, callback)` 等价于 `resetAfterUpgrade = true`，保持历史行为。
+两参数写法 `startOta(bluetoothDevice, callback)` 等价于 `resetAfterUpgrade = false`，默认不恢复出厂设置。
+
+> 注意：`EnterDFU0` / `EnterDFU1` 都会进入 DFU 升级模式；数字只控制升级完成后是否清空配置/恢复出厂设置，不是“是否重启”。
 
 ### 3.2 SPP 固件升级
 
