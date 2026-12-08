@@ -2,7 +2,7 @@
 
 Core Bluetooth SDK. It wraps BLE / SPP scanning, connection management and characteristic read/write, adds Xmodem-based firmware upgrade over both BLE and SPP, and provides firmware parsing, CRC calculation and encryption helpers.
 
-- Version: **0.0.0.9**
+- Version: **0.0.0.10**
 - Required AARs: `fsc-debug-utils-1.0.0.aar` (this AAR logs through FeasyLog, so it must be added together)
 - minSdk: 28 (Android 9.0)
 - Toolchain: JDK 11, Android Gradle Plugin 8.x
@@ -17,6 +17,7 @@ Core Bluetooth SDK. It wraps BLE / SPP scanning, connection management and chara
 - **BLE OTA** — `XmodemBleOta` upgrades firmware over BLE using the Xmodem protocol
 - **OTA failure callback** — `XmodemBleOta` reports firmware parsing, connection, handshake, disconnect, fragment write, ACK timeout and stage timeout failures through `XmodemOtacallback.onfailure(String)`; exactly one terminal callback per upgrade
 - **CCCD compatibility** — selects NOTIFY or INDICATE from the characteristic properties, including modules that only accept `ENABLE_INDICATION_VALUE`
+- **GATT cache refresh** — refreshes the system service cache after connecting, avoiding the stale pre-upgrade service table after the device reboots into DFU
 - **SPP OTA** — `XmodemSppOta` upgrades firmware over the serial (SPP) channel
 - **Firmware parsing** — `TeaCode` / `FileUtil` decode DFU image information (bootloader, app version, module model)
 - **CRC / encryption helpers** — `CRC16`, `FACP`, `EncryptInfo`, `EncryptedUtil`, `FscEncryptApi`
@@ -28,13 +29,13 @@ Core Bluetooth SDK. It wraps BLE / SPP scanning, connection management and chara
 
 ### 2.1 Add the AAR
 
-1. Copy `aar/fsc-core-0.0.0.9.aar` and `aar/fsc-debug-utils-1.0.0.aar` into your app module's `libs/` directory
+1. Copy `aar/fsc-core-0.0.0.10.aar` and `aar/fsc-debug-utils-1.0.0.aar` into your app module's `libs/` directory
 2. Add the dependency:
 
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.0.aar')
-    implementation files('libs/fsc-core-0.0.0.9.aar')
+    implementation files('libs/fsc-core-0.0.0.10.aar')
 }
 ```
 
