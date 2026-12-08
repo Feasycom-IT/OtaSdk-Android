@@ -6,7 +6,7 @@ BT1026 系列模组的 UART DFU（VMU 协议）固件升级 SDK，通过 SPP 通
 - 适用模组 / Modules：BT1026 系列
 - 通道 / Transport：SPP（经典蓝牙串口）
 - 最低系统 / minSdk：API 24（Android 7.0）
-- 依赖 AAR：`fsc-core-0.0.0.8.aar`、`fsc-debug-utils-1.0.0.aar`
+- 依赖 AAR：`fsc-core-0.0.0.9.aar`、`fsc-debug-utils-1.0.0.aar`
 
 ---
 
@@ -27,13 +27,13 @@ BT1026 系列模组的 UART DFU（VMU 协议）固件升级 SDK，通过 SPP 通
 
 ## 2. 集成方式
 
-1. 将 `aar/ota-bt1026-1.0.1.aar`、`fsc-core-0.0.0.8.aar`、`fsc-debug-utils-1.0.0.aar` 复制到 `libs/`；
+1. 将 `aar/ota-bt1026-1.0.1.aar`、`fsc-core-0.0.0.9.aar`、`fsc-debug-utils-1.0.0.aar` 复制到 `libs/`；
 2. 引入依赖：
 
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.0.aar')
-    implementation files('libs/fsc-core-0.0.0.8.aar')
+    implementation files('libs/fsc-core-0.0.0.9.aar')
     implementation files('libs/ota-bt1026-1.0.1.aar')
 }
 ```
