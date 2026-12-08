@@ -6,7 +6,7 @@ BLE firmware upgrade SDK for BT671 and BT3721Vx modules (67x protocol).
 - Modules: BT671 series, BT3721Vx series
 - Transport: BLE
 - minSdk: API 24 (Android 7.0)
-- Required AARs: `fsc-core-0.0.0.6.aar`, `fsc-debug-utils-1.0.0.aar`
+- Required AARs: `fsc-core-0.0.0.8.aar`, `fsc-debug-utils-1.0.0.aar`
 
 ---
 
@@ -25,7 +25,7 @@ BLE firmware upgrade SDK for BT671 and BT3721Vx modules (67x protocol).
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.0.aar')
-    implementation files('libs/fsc-core-0.0.0.6.aar')
+    implementation files('libs/fsc-core-0.0.0.8.aar')
     implementation files('libs/ota-bt671-1.0.0.aar')
 }
 ```

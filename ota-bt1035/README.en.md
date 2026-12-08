@@ -6,7 +6,7 @@ Firmware upgrade SDK for BT1035 modules using the Fmodem protocol, over SPP or B
 - Modules: BT1035 series
 - Transport: SPP + BLE
 - minSdk: API 24 (Android 7.0)
-- Required AARs: `fsc-core-0.0.0.6.aar`, `fsc-debug-utils-1.0.0.aar`
+- Required AARs: `fsc-core-0.0.0.8.aar`, `fsc-debug-utils-1.0.0.aar`
 
 ---
 
@@ -26,7 +26,7 @@ Firmware upgrade SDK for BT1035 modules using the Fmodem protocol, over SPP or B
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.0.aar')
-    implementation files('libs/fsc-core-0.0.0.6.aar')
+    implementation files('libs/fsc-core-0.0.0.8.aar')
     implementation files('libs/ota-bt1035-1.0.0.aar')
 }
 ```
