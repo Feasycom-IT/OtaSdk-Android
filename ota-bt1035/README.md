@@ -6,7 +6,7 @@ BT1035 系列模组的 Fmodem 协议固件升级 SDK，同时支持 SPP 与 BLE 
 - 适用模组 / Modules：BT1035 系列
 - 通道 / Transport：SPP + BLE
 - 最低系统 / minSdk：API 24（Android 7.0）
-- 依赖 AAR：`fsc-core-0.0.0.10.aar`、`fsc-debug-utils-1.0.0.aar`
+- 依赖 AAR：`fsc-core-0.0.0.11.aar`、`fsc-debug-utils-1.0.0.aar`
 
 ---
 
@@ -26,7 +26,7 @@ BT1035 系列模组的 Fmodem 协议固件升级 SDK，同时支持 SPP 与 BLE 
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.0.aar')
-    implementation files('libs/fsc-core-0.0.0.10.aar')
+    implementation files('libs/fsc-core-0.0.0.11.aar')
     implementation files('libs/ota-bt1035-1.0.0.aar')
 }
 ```
