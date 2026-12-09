@@ -3,7 +3,7 @@
 Core Bluetooth SDK. It wraps BLE / SPP scanning, connection management and characteristic read/write, adds Xmodem-based firmware upgrade over both BLE and SPP, and provides firmware parsing, CRC calculation and encryption helpers.
 
 - Version: **0.0.0.11**
-- Required AARs: `fsc-debug-utils-1.0.0.aar` (this AAR logs through FeasyLog, so it must be added together)
+- Required AARs: `fsc-debug-utils-1.0.1.aar` (this AAR logs through FeasyLog, so it must be added together)
 - minSdk: 28 (Android 9.0)
 - Toolchain: JDK 11, Android Gradle Plugin 8.x
 - Bundled native libs: `libFeasyBlueLibrary.so` (arm64-v8a, armeabi-v7a)
@@ -29,12 +29,12 @@ Core Bluetooth SDK. It wraps BLE / SPP scanning, connection management and chara
 
 ### 2.1 Add the AAR
 
-1. Copy `aar/fsc-core-0.0.0.11.aar` and `aar/fsc-debug-utils-1.0.0.aar` into your app module's `libs/` directory
+1. Copy `aar/fsc-core-0.0.0.11.aar` and `aar/fsc-debug-utils-1.0.1.aar` into your app module's `libs/` directory
 2. Add the dependency:
 
 ```gradle
 dependencies {
-    implementation files('libs/fsc-debug-utils-1.0.0.aar')
+    implementation files('libs/fsc-debug-utils-1.0.1.aar')
     implementation files('libs/fsc-core-0.0.0.11.aar')
 }
 ```

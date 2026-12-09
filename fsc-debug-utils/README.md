@@ -2,7 +2,8 @@
 
 把 App 运行日志同时写到 Logcat 和手机上的一个 txt 文件，用户在页面点一下即可导出或分享（如微信、企业微信），不用连电脑抓 Logcat。
 
-- 版本 / Version：**1.0.0**
+- 版本 / Version：**1.0.1**
+- Kotlin：1.9.24 编译（metadata 1.9），兼容 Kotlin 1.9 工程
 - 最低系统 / minSdk：API 24（Android 7.0）
 - 依赖 AAR：无（需宿主 App 提供 `appcompat`、`material`、`core-ktx`）
 
@@ -20,12 +21,12 @@
 
 ## 2. 集成方式
 
-1. 将 `aar/fsc-debug-utils-1.0.0.aar` 复制到 App 的 `libs/` 目录；
+1. 将 `aar/fsc-debug-utils-1.0.1.aar` 复制到 App 的 `libs/` 目录；
 2. 在 `app/build.gradle` 中引入：
 
 ```gradle
 dependencies {
-    implementation files('libs/fsc-debug-utils-1.0.0.aar')
+    implementation files('libs/fsc-debug-utils-1.0.1.aar')
 }
 ```
 
@@ -107,4 +108,5 @@ AAR 自带 `consumer-rules.pro`，使用方开启 R8 时自动保留：
 
 | 版本 | 说明 |
 | --- | --- |
+| 1.0.1 | 使用 Kotlin 1.9.24 重新编译，metadata 1.9，兼容 Kotlin 1.9 工程；功能与 1.0.0 相同 |
 | 1.0.0 | 首个独立发布版本：日志双通道、分享/保存、设备信息自动附带 |

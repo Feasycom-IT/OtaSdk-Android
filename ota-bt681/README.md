@@ -6,7 +6,7 @@ BT681（Airoha）系列模组的 BLE Mesh 固件升级 SDK。
 - 适用模组 / Modules：BT681 系列
 - 通道 / Transport：BLE
 - 最低系统 / minSdk：API 24（Android 7.0）
-- 依赖 AAR：`fsc-debug-utils-1.0.0.aar`
+- 依赖 AAR：`fsc-debug-utils-1.0.1.aar`
 
 ---
 
@@ -24,7 +24,7 @@ BT681（Airoha）系列模组的 BLE Mesh 固件升级 SDK。
 
 ```gradle
 dependencies {
-    implementation files('libs/fsc-debug-utils-1.0.0.aar')
+    implementation files('libs/fsc-debug-utils-1.0.1.aar')
     implementation files('libs/ota-bt681-1.0.0.aar')
 }
 ```

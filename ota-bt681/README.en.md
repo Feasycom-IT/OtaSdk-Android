@@ -6,7 +6,7 @@ BLE Mesh firmware upgrade SDK for BT681 (Airoha) modules.
 - Modules: BT681 series
 - Transport: BLE
 - minSdk: API 24 (Android 7.0)
-- Required AARs: `fsc-debug-utils-1.0.0.aar`
+- Required AARs: `fsc-debug-utils-1.0.1.aar`
 
 ---
 
@@ -24,7 +24,7 @@ BLE Mesh firmware upgrade SDK for BT681 (Airoha) modules.
 
 ```gradle
 dependencies {
-    implementation files('libs/fsc-debug-utils-1.0.0.aar')
+    implementation files('libs/fsc-debug-utils-1.0.1.aar')
     implementation files('libs/ota-bt681-1.0.0.aar')
 }
 ```

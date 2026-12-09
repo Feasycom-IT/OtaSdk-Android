@@ -6,7 +6,7 @@ BLE firmware upgrade SDK for BT2044GI modules, with zip package extraction.
 - Modules: BT2044GI series
 - Transport: BLE
 - minSdk: API 24 (Android 7.0)
-- Required AARs: `fsc-debug-utils-1.0.0.aar`
+- Required AARs: `fsc-debug-utils-1.0.1.aar`
 
 ---
 
@@ -23,7 +23,7 @@ BLE firmware upgrade SDK for BT2044GI modules, with zip package extraction.
 
 ```gradle
 dependencies {
-    implementation files('libs/fsc-debug-utils-1.0.0.aar')
+    implementation files('libs/fsc-debug-utils-1.0.1.aar')
     implementation files('libs/ota-bt2044gi-1.0.0.aar')
 }
 ```

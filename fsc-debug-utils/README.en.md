@@ -2,7 +2,8 @@
 
 Writes app logs to both Logcat and an on-device txt file, so users can export or share it (e.g. via WeChat / WeCom) without a USB cable.
 
-- Version: **1.0.0**
+- Version: **1.0.1**
+- Kotlin: compiled with 1.9.24 (metadata 1.9), compatible with Kotlin 1.9 projects
 - minSdk: API 24 (Android 7.0)
 - Required AARs: none (the host app must provide `appcompat`, `material`, `core-ktx`)
 
@@ -20,12 +21,12 @@ Writes app logs to both Logcat and an on-device txt file, so users can export or
 
 ## 2. Integration
 
-1. Copy `aar/fsc-debug-utils-1.0.0.aar` into the app's `libs/` directory.
+1. Copy `aar/fsc-debug-utils-1.0.1.aar` into the app's `libs/` directory.
 2. Add the dependency:
 
 ```gradle
 dependencies {
-    implementation files('libs/fsc-debug-utils-1.0.0.aar')
+    implementation files('libs/fsc-debug-utils-1.0.1.aar')
 }
 ```
 
@@ -105,4 +106,5 @@ The AAR ships `consumer-rules.pro`, keeping the following when the app enables R
 
 | Version | Notes |
 | --- | --- |
+| 1.0.1 | Rebuilt with Kotlin 1.9.24, metadata 1.9, compatible with Kotlin 1.9 projects; same features as 1.0.0 |
 | 1.0.0 | First standalone release: dual-channel logging, share/save, device info |

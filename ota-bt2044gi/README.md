@@ -6,7 +6,7 @@ BT2044GI 系列模组的 BLE 固件升级 SDK，支持 zip 固件包自动解压
 - 适用模组 / Modules：BT2044GI 系列
 - 通道 / Transport：BLE
 - 最低系统 / minSdk：API 24（Android 7.0）
-- 依赖 AAR：`fsc-debug-utils-1.0.0.aar`
+- 依赖 AAR：`fsc-debug-utils-1.0.1.aar`
 
 ---
 
@@ -23,7 +23,7 @@ BT2044GI 系列模组的 BLE 固件升级 SDK，支持 zip 固件包自动解压
 
 ```gradle
 dependencies {
-    implementation files('libs/fsc-debug-utils-1.0.0.aar')
+    implementation files('libs/fsc-debug-utils-1.0.1.aar')
     implementation files('libs/ota-bt2044gi-1.0.0.aar')
 }
 ```

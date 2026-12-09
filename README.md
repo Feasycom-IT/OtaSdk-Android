@@ -13,7 +13,7 @@ Android 平台 OTA（固件升级）SDK 合集，适用于各系列蓝牙模组�
 | SDK | 说明 / Description | 通道 / Transport | 版本 / Version | 文档 / Docs |
 | --- | --- | --- | --- | --- |
 | [fsc-core](fsc-core/) | 基础蓝牙能力（BLE / SPP 扫描、连接、读写、Xmodem 升级）/ Core Bluetooth stack | BLE + SPP | 0.0.0.11 | [中文](fsc-core/README.md) · [English](fsc-core/README.en.md) |
-| [fsc-debug-utils](fsc-debug-utils/) | 远程排查日志（FeasyLog）/ Remote diagnostics logging | - | 1.0.0 | [中文](fsc-debug-utils/README.md) · [English](fsc-debug-utils/README.en.md) |
+| [fsc-debug-utils](fsc-debug-utils/) | 远程排查日志（FeasyLog）/ Remote diagnostics logging | - | 1.0.1 | [中文](fsc-debug-utils/README.md) · [English](fsc-debug-utils/README.en.md) |
 
 ### 模组 OTA / Module OTA SDKs
 
@@ -61,7 +61,7 @@ OtaSdk-Android/
 │   └── aar/fsc-core-0.0.0.11.aar
 ├── fsc-debug-utils/
 │   ├── README.md · README.en.md
-│   └── aar/fsc-debug-utils-1.0.0.aar
+│   └── aar/fsc-debug-utils-1.0.1.aar
 ├── ota-bt976/
 │   ├── README.md · README.en.md
 │   └── aar/ota-bt976-1.0.3.aar
