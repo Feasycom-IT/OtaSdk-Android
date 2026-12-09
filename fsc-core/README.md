@@ -2,7 +2,7 @@
 
 基础蓝牙能力 SDK。封装 BLE / SPP 的扫描、连接、特征值读写，并提供基于 Xmodem 协议的固件升级能力（BLE 通道与 SPP 通道），以及固件解析、CRC 校验、加密校验等工具类。
 
-- 版本 / Version：**0.0.0.11**
+- 版本 / Version：**0.0.0.12**
 - 依赖 AAR / Required AARs：`fsc-debug-utils-1.0.1.aar`（本 AAR 使用 FeasyLog 记录日志，需一并引入）
 - 最低系统 / minSdk：API 28（Android 9.0）
 - 编译环境 / Build：JDK 11、Android Gradle Plugin 8.x
@@ -17,7 +17,7 @@
 - **BLE OTA**：`XmodemBleOta` 通过 BLE 通道使用 Xmodem 协议升级固件
 - **OTA 失败回调**：`XmodemBleOta` 的固件解析、连接、握手、断链、分片写入、ACK 超时和阶段超时都会通过 `XmodemOtacallback.onfailure(String)` 上报，每次升级只回调一次
 - **CCCD 兼容**：自动区分特征值的 NOTIFY / INDICATE 属性，兼容只接受 `ENABLE_INDICATION_VALUE` 的模块
-- **稳定服务发现**：连接后等待 800ms 再发现服务，避免 MTK / Android 16 过早发现拿到旧服务表
+- **稳定服务发现**：连接后 300ms 刷新 GATT 缓存，等待 1200ms 再发现服务，避免 MTK / Android 16 读到旧服务表
 - **SPP OTA**：`XmodemSppOta` 通过串口（SPP）通道升级固件
 - **固件解析**：`TeaCode` / `FileUtil` 解析 DFU 文件信息（Bootloader、固件版本、模块型号）
 - **CRC / 加密校验**：`CRC16`、`FACP`、`EncryptInfo`、`EncryptedUtil`、`FscEncryptApi`
@@ -29,13 +29,13 @@
 
 ### 2.1 引入 AAR
 
-1. 将 `aar/fsc-core-0.0.0.11.aar` 和 `aar/fsc-debug-utils-1.0.1.aar` 一起复制到 App 模块的 `libs/` 目录
+1. 将 `aar/fsc-core-0.0.0.12.aar` 和 `aar/fsc-debug-utils-1.0.1.aar` 一起复制到 App 模块的 `libs/` 目录
 2. 在 `app/build.gradle` 中添加：
 
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.1.aar')
-    implementation files('libs/fsc-core-0.0.0.11.aar')
+    implementation files('libs/fsc-core-0.0.0.12.aar')
 }
 ```
 

@@ -6,7 +6,7 @@ Firmware upgrade SDK for BT1026 modules using the UART DFU (VMU) protocol over S
 - Modules: BT1026 series
 - Transport: SPP (Bluetooth Classic serial port)
 - minSdk: API 24 (Android 7.0)
-- Required AARs: `fsc-core-0.0.0.11.aar`, `fsc-debug-utils-1.0.1.aar`
+- Required AARs: `fsc-core-0.0.0.12.aar`, `fsc-debug-utils-1.0.1.aar`
 
 ---
 
@@ -27,13 +27,13 @@ Firmware upgrade SDK for BT1026 modules using the UART DFU (VMU) protocol over S
 
 ## 2. Integration
 
-1. Copy `aar/ota-bt1026-1.0.1.aar`, `fsc-core-0.0.0.11.aar` and `fsc-debug-utils-1.0.1.aar` into `libs/`.
+1. Copy `aar/ota-bt1026-1.0.1.aar`, `fsc-core-0.0.0.12.aar` and `fsc-debug-utils-1.0.1.aar` into `libs/`.
 2. Add the dependencies:
 
 ```gradle
 dependencies {
     implementation files('libs/fsc-debug-utils-1.0.1.aar')
-    implementation files('libs/fsc-core-0.0.0.11.aar')
+    implementation files('libs/fsc-core-0.0.0.12.aar')
     implementation files('libs/ota-bt1026-1.0.1.aar')
 }
 ```
